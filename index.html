@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="DA~EVUU GAMING — Free Fire sensitivity guide, HUD ideas and training tips.">
+<title>DA~EVUU GAMING</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--line:#26334c;--gold:#f4c542;--muted:#aab6ca}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#182746,var(--bg) 55%);font:16px system-ui,Arial;color:#f5f7fb}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 50px}
+.hero{text-align:center;padding:28px 10px}
+.mark{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:7px 14px;border-radius:99px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(30px,8vw,48px);margin:16px 0 8px}
+h1 span{color:var(--gold)}
+p{color:var(--muted);line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+h2{font-size:20px;margin:0 0 14px}
+.control{display:grid;grid-template-columns:1fr auto;gap:10px;margin:17px 0}
+.control label{font-weight:650}
+.control output{color:var(--gold);font-weight:800}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold)}
+.tip{padding:12px 0;border-bottom:1px solid var(--line)}
+.tip:last-child{border:0}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--gold);color:#151515;font-weight:800;padding:14px;border-radius:12px;margin-top:12px}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+footer{text-align:center;padding:20px 8px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<div class="mark">DEATH ANGEL</div>
+<h1>DA~EVUU <span>GAMING</span></h1>
+<p>Improve your Free Fire setup with sensitivity ideas, HUD guidance and practical training tips.</p>
+</header>
+<section class="panel">
+<h2>Sensitivity settings</h2>
+<p class="small">Starting-point suggestions only. Adjust them to your device, screen and playing style.</p>
+<div id="sliders"></div>
+<button class="btn" id="reset" type="button">Reset suggestions</button>
+</section>
+<section class="panel">
+<h2>Headshot training</h2>
+<div class="tip">1. Practise short upward drags in the training ground.</div>
+<div class="tip">2. Start with a comfortable sensitivity, then change one setting at a time.</div>
+<div class="tip">3. Keep your crosshair near upper-body level before firing.</div>
+<div class="tip">4. Practise moving and stopping before taking a shot.</div>
+</section>
+<section class="panel">
+<h2>HUD suggestions</h2>
+<p>Keep the fire button where your thumb can reach it comfortably. Use a layout that lets you aim, move and fire without stretching. Test changes in training before using them in matches.</p>
+</section>
+<section class="panel">
+<h2>Phone performance</h2>
+<p>Close unused apps, keep enough free storage, avoid playing while your phone is overheating, and choose graphics settings that run smoothly on your device.</p>
+</section>
+<section class="panel">
+<h2>Follow the gaming page</h2>
+<p>Visit the creator page for updates. The button below opens TikTok; the confirmation is self-reported and does not verify a follow.</p>
+<a class="btn" href="https://www.tiktok.com/@whitertid2" target="_blank" rel="noopener">Open TikTok profile</a>
+<label style="display:flex;gap:10px;align-items:center;margin-top:15px"><input type="checkbox" id="followed"> I followed the page (self-confirmation)</label>
+</section>
+<footer>Unofficial Free Fire companion. Not affiliated with or endorsed by Garena or Free Fire. This guide does not modify the game or generate diamonds.</footer>
+</main>
+<script>
+const defaults=[['General',95],['Red Dot',90],['2x Scope',85],['4x Scope',80],['Sniper Scope',50],['Free Look',75]];
+const host=document.getElementById('sliders');
+function render(){
+host.innerHTML='';
+defaults.forEach(([name,val],i)=>{
+const row=document.createElement('div');
+row.className='control';
+row.innerHTML='<label for="s'+i+'">'+name+'</label><output id="v'+i+'">'+val+'</output><input id="s'+i+'" type="range" min="0" max="200" value="'+val+'">';
+host.appendChild(row);
+row.querySelector('input').addEventListener('input',e=>row.querySelector('output').textContent=e.target.value);
+});
+}
+document.getElementById('reset').addEventListener('click',render);
+render();
+</script>
+</body>
+</html>
